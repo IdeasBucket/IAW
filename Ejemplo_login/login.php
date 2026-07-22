@@ -23,6 +23,9 @@
           case 4:
             echo "<h2>Inicie sesión antes de entrar</h2>";
             break;
+          case 5:
+            echo "<h2>Error de base de datos, inténtelo más tarde</h2>";
+            break;
         }
       }
     ?>

@@ -1,8 +1,10 @@
 <?php
   session_start();
-  if (!isset($_SESSION['user']))
+  if (!isset($_SESSION['user'])) {
     // Error 4, Es necesario iniciar sesión
     header("location:login.php?error=4");
+    exit;
+  }
 ?>
 <!DOCTYPE html>
 <html>

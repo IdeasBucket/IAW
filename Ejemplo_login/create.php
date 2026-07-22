@@ -26,6 +26,9 @@
           case 5:
             echo "<h2>Error al crear el usuario, inténtelo de nuevo</h2>";
             break;
+          case 6:
+            echo "<h2>Error de base de datos, inténtelo más tarde</h2>";
+            break;
         }
       }
     ?>
