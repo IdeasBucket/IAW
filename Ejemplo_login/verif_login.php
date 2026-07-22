@@ -6,6 +6,8 @@
             case 0:
               //Todo correcto
               session_start();
+              //Evitar fijación de sesión regenerando el identificador
+              session_regenerate_id(true);
               $_SESSION['user'] = $_POST['user'];
               header("location:index.php");
               break;
