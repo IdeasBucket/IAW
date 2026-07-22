@@ -1,5 +1,6 @@
 <?php
   require_once("bd.php");
+  require_once("helpers.php");
   if (isset($_POST['user']) &&
       isset($_POST['password'])) {
           switch (login($_POST['user'], $_POST['password'])) {
@@ -7,19 +8,19 @@
               //Todo correcto
               session_start();
               $_SESSION['user'] = $_POST['user'];
-              header("location:index.php");
+              redirect("index.php");
               break;
             case -1:
               //Error 2, Contraseña no válida
-              header("location:login.php?error=2");
+              redirect("login.php?error=2");
               break;
             case -2:
             //Error 3, Ususario no válido
-            header("location:login.php?error=3");
+            redirect("login.php?error=3");
               break;
           }
   }else{
     //Error 1, Hay que rellenar ambos campos
-    header("location:login.php?error=1");
+    redirect("login.php?error=1");
   }
 ?>

@@ -1,8 +1,9 @@
 <?php
+  require_once("helpers.php");
   session_start();
   if (!isset($_SESSION['user']))
     // Error 4, Es necesario iniciar sesión
-    header("location:login.php?error=4");
+    redirect("login.php?error=4");
 ?>
 <!DOCTYPE html>
 <html>

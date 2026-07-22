@@ -6,25 +6,14 @@
   </head>
   <body>
     <?php
-      if (isset($_GET['error'])){
-        switch ($_GET['error']) {
-          case 0:
-            echo "<h2>Inicio de sesión correcto</h2>";
-            break;
-          case 1:
-            echo "<h2>Rellene usuario y contraseña</h2>";
-            break;
-          case 2:
-            echo "<h2>Contrseña no válida</h2>";
-            break;
-          case 3:
-            echo "<h2>Nombre de usuario no válido</h2>";
-            break;
-          case 4:
-            echo "<h2>Inicie sesión antes de entrar</h2>";
-            break;
-        }
-      }
+      require_once("helpers.php");
+      renderError([
+        0 => "Inicio de sesión correcto",
+        1 => "Rellene usuario y contraseña",
+        2 => "Contrseña no válida",
+        3 => "Nombre de usuario no válido",
+        4 => "Inicie sesión antes de entrar",
+      ]);
     ?>
     <p>Introduzca nombre de usuario y contraseña</p>
     <form action="verif_login.php" method="post">
