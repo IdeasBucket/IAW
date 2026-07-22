@@ -15,7 +15,7 @@ $mail->isSMTP();
 // 0 = off (for production use)
 // 1 = client messages
 // 2 = client and server messages
-$mail->SMTPDebug = 2;
+$mail->SMTPDebug = 0;
 //Ask for HTML-friendly debug output
 $mail->Debugoutput = 'html';
 //Set the hostname of the mail server
@@ -29,10 +29,11 @@ $mail->Port = 587;
 $mail->SMTPSecure = 'tls';
 //Whether to use SMTP authentication
 $mail->SMTPAuth = true;
-//Username to use for SMTP authentication - use full email address for gmail
-$mail->Username = "emisor@gmail.com";
+//Username to use for SMTP authentication - use full email address for gmail.
+//Las credenciales se leen de variables de entorno, no se dejan en el código.
+$mail->Username = getenv('SMTP_USER');
 //Password to use for SMTP authentication
-$mail->Password = "contraseña";
+$mail->Password = getenv('SMTP_PASS');
 //Set who the message is to be sent from
 $mail->setFrom('emisor@gmail.com', 'Emisor');
 //Set an alternative reply-to address

@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html>
   <head>
@@ -31,7 +32,7 @@
       <?php
       if (isset($_SESSION['user'])) {
         echo '<p>Usuario: <input type="text" name="user" value="' .
-              $_SESSION['user'] . '"></p>';
+              htmlspecialchars($_SESSION['user'], ENT_QUOTES, 'UTF-8') . '"></p>';
       }else {
         echo '<p>Usuario: <input type="text" name="user" value=""></p>';
       }
