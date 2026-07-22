@@ -6,28 +6,15 @@
   </head>
   <body>
     <?php
-      if (isset($_GET['error'])) {
-        switch ($_GET['error']) {
-          case 0:
-            echo "<h2>Usuario creado correctamente</h2>";
-            break;
-          case 1:
-            echo "<h2>Rellene todos los campos</h2>";
-            break;
-          case 2:
-            echo "<h2>El nombre de usuario ya existe</h2>";
-            break;
-          case 3:
-            echo "<h2>El correo electrónico ya está registrado</h2>";
-            break;
-          case 4:
-            echo "<h2>Los correos no coinciden</h2>";
-            break;
-          case 5:
-            echo "<h2>Error al crear el usuario, inténtelo de nuevo</h2>";
-            break;
-        }
-      }
+      require_once("helpers.php");
+      renderError([
+        0 => "Usuario creado correctamente",
+        1 => "Rellene todos los campos",
+        2 => "El nombre de usuario ya existe",
+        3 => "El correo electrónico ya está registrado",
+        4 => "Los correos no coinciden",
+        5 => "Error al crear el usuario, inténtelo de nuevo",
+      ]);
     ?>
     <form action="verif_create.php" method="post">
       <p>ID usuario: <input type="text" name="user"></p>
